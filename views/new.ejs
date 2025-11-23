@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Task App</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Task App</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/tasks/new">Add Task</a>
+      </nav>
+    </header>
+    <main>
+
+
+<h2>Add New Task</h2>
+
+<form action="/tasks" method="POST" class="task-form">
+  <div class="form-group">
+    <label for="title">Title <span>*</span></label>
+    <input type="text" id="title" name="title" required />
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description (optional)</label>
+    <textarea id="description" name="description" rows="4"></textarea>
+  </div>
+
+  <button type="submit">Create Task</button>
+</form>
+    </main>
+    <footer>
+      <p>© 2025 Task App</p>
+    </footer>
+  </body>
+</html>
+

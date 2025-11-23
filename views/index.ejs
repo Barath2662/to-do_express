@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Task App</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Task App</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/tasks/new">Add Task</a>
+      </nav>
+    </header>
+    <main>
+
+
+<h2>All Tasks</h2>
+
+<% if (tasks.length === 0) { %>
+  <p>No tasks yet. <a href="/tasks/new">Add one?</a></p>
+<% } else { %>
+  <ul class="task-list">
+    <% tasks.forEach(task => { %>
+      <li class="task-item">
+        <h3><%= task.title %></h3>
+        <% if (task.description) { %>
+          <p><%= task.description %></p>
+        <% } %>
+        <small>Created: <%= task.createdAt.toLocaleString() %></small>
+
+        <form action="/tasks/<%= task._id %>/delete" method="POST" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+    </main>
+    <footer>
+      <p>© 2025 Task App</p>
+    </footer>
+  </body>
+</html>
+  
